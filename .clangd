@@ -1,0 +1,10 @@
+CompileFlags:
+  Add:
+    - -std=c++17
+  CompilationDatabase: build
+
+Index:
+  Background: Build
+
+Diagnostics:
+  UnusedIncludes: Strict
