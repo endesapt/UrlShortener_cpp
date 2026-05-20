@@ -2,6 +2,11 @@
     "cmake.buildDirectory": "${workspaceFolder}/build",
     "cmake.sourceDirectory": "${workspaceFolder}",
     "cmake.configureOnOpen": true,
+    "cmake.configureSettings": {
+        "CMAKE_PREFIX_PATH": "${workspaceFolder}/build/build/Release/generators",
+        "CMAKE_BUILD_TYPE": "Release"
+    },
+    "cmake.toolchainFile": "${workspaceFolder}/build/build/Release/generators/conan_toolchain.cmake",
     "C_Cpp.intelliSenseEngine": "disabled",
     "clangd.path": "/usr/bin/clangd",
     "clangd.arguments": [

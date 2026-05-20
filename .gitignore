@@ -5,3 +5,4 @@ STATE.md
 opencode.json
 **/build/
 .cache
+.venv

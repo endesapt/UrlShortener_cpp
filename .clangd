@@ -2,6 +2,8 @@ CompileFlags:
   Add:
     - -std=c++17
   CompilationDatabase: build
+  Remove:
+    - -stdlib=libc++
 
 Index:
   Background: Build
