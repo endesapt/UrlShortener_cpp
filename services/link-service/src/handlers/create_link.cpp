@@ -45,8 +45,18 @@ std::string CreateLinkHandler::HandleRequestThrow(
   }
   auto long_url = body["long_url"].As<std::string>();
 
-  if (long_url.empty() ||
-      (long_url.find("http://") != 0 && long_url.find("https://") != 0)) {
+  if (long_url.empty()) {
+    request.SetResponseStatus(userver::http::StatusCode::kBadRequest);
+    return {};
+  }
+
+  const bool has_scheme =
+      long_url.find("http://") == 0 || long_url.find("https://") == 0;
+  const bool has_host = long_url.find("://") != std::string::npos &&
+                        long_url.find("://") + 3 < long_url.size();
+  const bool no_spaces = long_url.find(' ') == std::string::npos;
+
+  if (!has_scheme || !has_host || !no_spaces) {
     request.SetResponseStatus(userver::http::StatusCode::kBadRequest);
     return {};
   }
@@ -65,7 +75,8 @@ std::string CreateLinkHandler::HandleRequestThrow(
   }
 
   auto time = userver::utils::datetime::Now();
-  auto time_string = userver::utils::datetime::LocalTimezoneTimestring(time, "%Y-%m-%dT%H:%M:%SZ");
+  auto time_string = userver::utils::datetime::Timestring(
+      time, "UTC", userver::utils::datetime::kRfc3339Format);
   auto json = userver::formats::json::MakeObject(
       "slug", slug, "long_url", long_url, "created_at", time_string);
   request.SetResponseStatus(userver::server::http::HttpStatus::kCreated);
