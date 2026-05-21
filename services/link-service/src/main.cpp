@@ -6,6 +6,7 @@
 #include <userver/utils/daemon_run.hpp>
 
 #include "handlers/create_link.hpp"
+#include "handlers/get_link.hpp"
 #include "repo/link_repo.hpp"
 
 int main(int argc, char* argv[]) {
@@ -16,7 +17,8 @@ int main(int argc, char* argv[]) {
             .Append<userver::components::Postgres>("postgres-database")
             .Append<userver::clients::dns::Component>()
             .Append<cppshort::LinkRepo>()
-            .Append<cppshort::CreateLinkHandler>();
+            .Append<cppshort::CreateLinkHandler>()
+            .Append<cppshort::GetLinkHandler>();
 
     return userver::utils::DaemonMain(argc, argv, component_list);
 }

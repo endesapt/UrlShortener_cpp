@@ -2,6 +2,34 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Debug link-service",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/services/link-service/link-service",
+            "args": ["-c", "${workspaceFolder}/build/services/link-service/configs/config.yaml"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/services/link-service",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "CMake: build",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Disable auto-load safe path check",
+                    "text": "set auto-load safe-path /",
+                    "ignoreFailures": true
+                }
+            ],
+            "linux": {
+                "miDebuggerPath": "/usr/bin/gdb"
+            }
+        },
+        {
             "name": "Debug slug_test",
             "type": "cppdbg",
             "request": "launch",

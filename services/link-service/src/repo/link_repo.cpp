@@ -34,10 +34,9 @@ std::string LinkRepo::FindBySlug(std::string_view slug) const {
         slug
     );
     if (result.IsEmpty()){
-        throw userver::server::handlers::ResourceNotFound();
+        throw userver::server::handlers::InternalServerError();
     }
-    auto a=result[0][0].As<std::string>();
-    return a;
+    return result.AsSingleRow<std::string>();
 }
 
 bool LinkRepo::DeleteBySlug(std::string_view slug) {

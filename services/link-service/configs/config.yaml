@@ -53,5 +53,10 @@ components_manager:
             method: POST
             task_processor: main-task-processor
 
+        get-link-handler:
+            path: /api/links/{slug}
+            method: GET
+            task_processor: main-task-processor
+
         link-repo:
             load-enabled: true

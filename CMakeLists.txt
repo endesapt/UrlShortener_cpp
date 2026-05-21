@@ -14,6 +14,17 @@ enable_testing()
 # Dependencies managed by Conan
 find_package(GTest REQUIRED)
 find_package(Boost REQUIRED)
+find_package(zstd REQUIRED)
+
+# Conan Boost components don't always propagate include dirs properly
+include_directories(${Boost_INCLUDE_DIRS})
+
+# Conan generates zstd::libzstd_static, but userver expects zstd::zstd
+if(NOT TARGET zstd::zstd AND TARGET zstd::libzstd_static)
+    add_library(zstd_wrapper INTERFACE IMPORTED GLOBAL)
+    set_property(TARGET zstd_wrapper PROPERTY INTERFACE_LINK_LIBRARIES zstd::libzstd_static)
+    add_library(zstd::zstd ALIAS zstd_wrapper)
+endif()
 
 # Unit-test libraries (no userver, pure C++17 + Boost)
 add_subdirectory(libs/slug)

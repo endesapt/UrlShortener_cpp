@@ -3,10 +3,10 @@ gtest/1.14.0
 boost/1.84.0
 yaml-cpp/0.7.0
 libev/4.33
-libpq/15.4
 jemalloc/5.3.0
 icu/74.2
 re2/20231101
+zstd/1.5.5
 
 [options]
 boost/*:shared=False

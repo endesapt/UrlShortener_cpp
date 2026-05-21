@@ -30,6 +30,7 @@ FetchContent_MakeAvailable(userver)
 add_executable(link-service
     src/main.cpp
     src/handlers/create_link.cpp
+    src/handlers/get_link.cpp
     src/repo/link_repo.cpp
 )
 
@@ -42,6 +43,7 @@ target_link_libraries(link-service PRIVATE
     userver::core
     userver::postgresql
     cppshort_slug
+    zstd::zstd
 )
 
 # Копируем конфигурацию рядом с бинарником
