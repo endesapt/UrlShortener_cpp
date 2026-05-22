@@ -34,4 +34,4 @@ add_subdirectory(libs/ratelimit)
 
 # Services with userver
 add_subdirectory(services/link-service)
-# add_subdirectory(services/redirect-service)
+add_subdirectory(services/redirect-service)

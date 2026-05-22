@@ -1,0 +1,50 @@
+components_manager:
+    task_processors:
+        main-task-processor:
+            worker_threads: 4
+        fs-task-processor:
+            worker_threads: 2
+
+    default_task_processor: main-task-processor
+
+    components:
+        server:
+            listener:
+                port: 8083
+                task_processor: main-task-processor
+
+        testsuite-support:
+            load-enabled: true
+
+        postgres-database:
+            dbconnection: 'postgresql://cppshort:cppshort@localhost:5432/cppshort'
+            blocking_task_processor: fs-task-processor
+            min_pool_size: 4
+            max_pool_size: 16
+
+        dns-client:
+            fs-task-processor: fs-task-processor
+
+        logging:
+            fs-task-processor: fs-task-processor
+            loggers:
+                default:
+                    file_path: '@stderr'
+                    level: info
+                    format: json
+
+        tracer:
+            load-enabled: true
+
+        handler-ping:
+            path: /ping
+            method: GET
+            task_processor: main-task-processor
+
+        redirect-handler:
+            path: /{slug}
+            method: GET
+            task_processor: main-task-processor
+
+        resolver-repo:
+            load-enabled: true
