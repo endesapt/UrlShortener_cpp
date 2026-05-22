@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cppshort
+      POSTGRES_PASSWORD: cppshort
+      POSTGRES_DB: cppshort
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./services/link-service/migrations/001_create_links.sql:/docker-entrypoint-initdb.d/001_create_links.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cppshort"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  link-service:
+    build:
+      context: .
+      dockerfile: services/link-service/Dockerfile
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: "postgresql://cppshort:cppshort@postgres:5432/cppshort"
+
+  redirect-service:
+    build:
+      context: .
+      dockerfile: services/redirect-service/Dockerfile
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: "postgresql://cppshort:cppshort@postgres:5432/cppshort"
+
+volumes:
+  pgdata:
