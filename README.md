@@ -2,73 +2,43 @@
 
 High-performance URL shortener on C++17 with userver framework.
 
-## Prerequisites
+## Quick Start
 
 ```bash
-sudo apt update && sudo apt install -y \
-    build-essential cmake git ccache \
-    libpq-dev postgresql-server-dev-16 \
-    libzstd-dev libssl-dev libnghttp2-dev \
-    libkrb5-dev libldap2-dev python3-venv
+make deps          # system dependencies (Ubuntu)
+make build-all     # conan + cmake + build everything
+make test          # run unit tests
 ```
 
-## Build
+## Make Targets
 
-### 1. Setup Python virtual environment and Conan
+| Target | Description |
+|--------|-------------|
+| `make deps` | Install system dependencies (Ubuntu) |
+| `make conan` | Create venv, install conan, download dependencies |
+| `make configure` | Conan + CMake configure |
+| `make build-link` | Build link-service |
+| `make build-redirect` | Build redirect-service |
+| `make build-all` | Build all targets |
+| `make run-link` | Run link-service (port 8082) |
+| `make run-redirect` | Run redirect-service (port 8083) |
+| `make test` | Run unit tests |
+| `make docker-up` | Start docker compose |
+| `make docker-down` | Stop docker compose |
+| `make clean` | Remove build/ |
+| `make rebuild` | Clean + build-all |
+| `make help` | Show all targets |
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install conan
-```
-
-### 2. Install dependencies via Conan
-
-```bash
-conan install . --output-folder=build --build=missing -s build_type=Debug
-```
-
-### 3. Configure with CMake
-
-```bash
-cmake \
-  -DCMAKE_TOOLCHAIN_FILE=build/build/Debug/generators/conan_toolchain.cmake \
-  -DCMAKE_BUILD_TYPE=Debug \
-  -B build
-```
-
-### 4. Build
+## Docker
 
 ```bash
-cmake --build build --target link-service -j$(nproc)
-```
-
-## Run
-
-```bash
-./build/services/link-service/link-service \
-  -c build/services/link-service/configs/config.yaml
-```
-
-## Quick rebuild
-
-```bash
-cmake --build build --target link-service -j$(nproc)
-```
-
-## Full clean rebuild
-
-```bash
-rm -rf build && \
-conan install . --output-folder=build --build=missing -s build_type=Debug && \
-cmake -DCMAKE_TOOLCHAIN_FILE=build/build/Debug/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Debug -B build && \
-cmake --build build --target link-service -j$(nproc)
+make docker-up     # build and start all services
+make docker-down   # stop and remove volumes
 ```
 
 ## Project Structure
 
-- `services/link-service` - HTTP service for link management
-- `libs/` - Shared libraries (slug, bloom filter, LRU cache, rate limiter)
-- `configs/` - Service configuration files
-
-
+- `services/link-service` — POST/GET/DELETE /api/links
+- `services/redirect-service` — GET /{slug} → 302 redirect
+- `libs/` — slug, bloom filter, LRU cache, rate limiter
+- `configs/` — service configuration files

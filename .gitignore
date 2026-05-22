@@ -6,3 +6,4 @@ opencode.json
 **/build/
 .cache
 .venv
+**/__pycache__/

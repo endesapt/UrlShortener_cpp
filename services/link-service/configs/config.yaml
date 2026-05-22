@@ -20,7 +20,7 @@ components_manager:
 
         # PostgreSQL
         postgres-database:
-            dbconnection: 'postgresql://cppshort:cppshort@localhost:5432/cppshort'
+            dbconnection: $DB_CONNECTION
             blocking_task_processor: fs-task-processor
             min_pool_size: 4
             max_pool_size: 16
@@ -65,3 +65,5 @@ components_manager:
 
         link-repo:
             load-enabled: true
+
+config_vars: config_vars.yaml

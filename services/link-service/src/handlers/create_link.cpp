@@ -10,6 +10,7 @@
 
 #include "slug.hpp"
 #include "userver/formats/json/inline.hpp"
+#include "userver/formats/json/value.hpp"
 #include "userver/server/http/http_method.hpp"
 #include "userver/utils/datetime.hpp"
 
@@ -38,7 +39,13 @@ std::string CreateLinkHandler::HandleRequestThrow(
     const userver::server::http::HttpRequest &request,
     userver::server::request::RequestContext &) const {
 
-  auto body = userver::formats::json::FromString(request.RequestBody());
+  userver::formats::json::Value body;
+  try {
+    body = userver::formats::json::FromString(request.RequestBody());
+  } catch (const userver::formats::json::ParseException &) {
+    request.SetResponseStatus(userver::http::StatusCode::BadRequest);
+    return {};
+  }
   if (!body.HasMember("long_url")) {
     request.SetResponseStatus(userver::http::StatusCode::BadRequest);
     return {};
