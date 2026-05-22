@@ -55,14 +55,14 @@ run-redirect:
 
 # ─── Tests ──────────────────────────────────────────────────────
 
-.PHONY: test test-unit test-integration
+.PHONY: test test-unit test-integration test-integration-link test-integration-redirect
 test-unit: build-all
 	$(BUILD_DIR)/libs/slug/slug_test
 	$(BUILD_DIR)/libs/bloom/bloom_test
 	$(BUILD_DIR)/libs/lru/lru_test
 	$(BUILD_DIR)/libs/ratelimit/ratelimit_test
 
-test-integration: build-link
+test-integration-link: build-link
 	. .venv/bin/activate && \
 	pip install -r services/link-service/tests/requirements.txt && \
 	. build/venv-utest/bin/activate && \
@@ -70,6 +70,17 @@ test-integration: build-link
 	pytest services/link-service/tests/ -v \
 		--service-binary=$(CURDIR)/$(BUILD_DIR)/services/link-service/link-service \
 		--postgresql="postgresql://cppshort:cppshort@localhost:5433/cppshort"
+
+test-integration-redirect: build-redirect
+	. .venv/bin/activate && \
+	pip install -r services/link-service/tests/requirements.txt && \
+	. build/venv-utest/bin/activate && \
+	PYTHONPATH=$(CURDIR)/build/_deps/userver-src/testsuite/pytest_plugins \
+	pytest services/redirect-service/tests/ -v \
+		--service-binary=$(CURDIR)/$(BUILD_DIR)/services/redirect-service/redirect-service \
+		--postgresql="postgresql://cppshort:cppshort@localhost:5433/cppshort"
+
+test-integration: test-integration-link test-integration-redirect
 
 test: test-unit test-integration
 
@@ -103,7 +114,9 @@ help:
 	@echo "  make build-all     — собрать всё"
 	@echo "  make run-link      — запустить link-service"
 	@echo "  make run-redirect  — запустить redirect-service"
-	@echo "  make test          — запустить unit-тесты"
+	@echo "  make test          — запустить unit + integration тесты"
+	@echo "  make test-integration-link    — интеграционные тесты link-service"
+	@echo "  make test-integration-redirect — интеграционные тесты redirect-service"
 	@echo "  make docker-up     — запустить docker compose"
 	@echo "  make docker-down   — остановить docker compose"
 	@echo "  make clean         — удалить build/"
