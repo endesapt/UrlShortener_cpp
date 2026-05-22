@@ -58,5 +58,10 @@ components_manager:
             method: GET
             task_processor: main-task-processor
 
+        delete-link-handler:
+            path: /api/links/{slug}
+            method: DELETE
+            task_processor: main-task-processor
+
         link-repo:
             load-enabled: true

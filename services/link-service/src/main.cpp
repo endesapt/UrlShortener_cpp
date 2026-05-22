@@ -6,6 +6,7 @@
 #include <userver/utils/daemon_run.hpp>
 
 #include "handlers/create_link.hpp"
+#include "handlers/delete_link.hpp"
 #include "handlers/get_link.hpp"
 #include "repo/link_repo.hpp"
 
@@ -18,7 +19,8 @@ int main(int argc, char* argv[]) {
             .Append<userver::clients::dns::Component>()
             .Append<cppshort::LinkRepo>()
             .Append<cppshort::CreateLinkHandler>()
-            .Append<cppshort::GetLinkHandler>();
+            .Append<cppshort::GetLinkHandler>()
+            .Append<cppshort::DeleteLinkHandler>();
 
     return userver::utils::DaemonMain(argc, argv, component_list);
 }

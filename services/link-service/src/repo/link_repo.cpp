@@ -34,15 +34,18 @@ std::string LinkRepo::FindBySlug(std::string_view slug) const {
         slug
     );
     if (result.IsEmpty()){
-        throw userver::server::handlers::InternalServerError();
+        throw userver::server::handlers::ResourceNotFound();
     }
     return result.AsSingleRow<std::string>();
 }
 
 bool LinkRepo::DeleteBySlug(std::string_view slug) {
-    // TODO(2): UPDATE links SET is_active = false WHERE slug = $1
-    (void)slug;
-    return false;
+    auto result = pg_cluster_->Execute(
+        userver::storages::postgres::ClusterHostType::kMaster,
+        "UPDATE links SET is_active = false WHERE slug = $1 AND is_active = true",
+        slug
+    );
+    return result.RowsAffected() > 0;
 }
 
 } // namespace cppshort

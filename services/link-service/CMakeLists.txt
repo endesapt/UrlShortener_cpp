@@ -31,6 +31,7 @@ add_executable(link-service
     src/main.cpp
     src/handlers/create_link.cpp
     src/handlers/get_link.cpp
+    src/handlers/delete_link.cpp
     src/repo/link_repo.cpp
 )
 
