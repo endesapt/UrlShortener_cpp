@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y \
     build-essential cmake git ccache \
     libpq-dev postgresql-server-dev-16 \
     libzstd-dev libssl-dev libnghttp2-dev \
-    libkrb5-dev libldap2-dev python3 python3-pip python3-venv \
+    libkrb5-dev libldap2-dev python3 python3-pip python3-venv libhiredis-dev\
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
