@@ -42,6 +42,11 @@ components_manager:
         tracer:
             load-enabled: true
 
+        # Middleware pipeline — добавляем JWT auth ко всем handler'ам
+        default-handler-middleware-pipeline-builder:
+            append:
+                - jwt-auth-middleware
+
         # Наши компоненты
         handler-ping:
             path: /ping
@@ -65,5 +70,9 @@ components_manager:
 
         link-repo:
             load-enabled: true
+
+        jwt-validator:
+            load-enabled: true
+            jwt-secret: $JWT_SECRET
 
 config_vars: config_vars.yaml

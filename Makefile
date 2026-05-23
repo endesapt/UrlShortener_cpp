@@ -32,7 +32,10 @@ configure: conan
 
 # ─── Build targets ──────────────────────────────────────────────
 
-.PHONY: build-link build-redirect build-all
+.PHONY: build-auth build-link build-redirect build-all
+build-auth: configure
+	cmake --build $(BUILD_DIR) --target auth-service -j$(nproc)
+
 build-link: configure
 	cmake --build $(BUILD_DIR) --target link-service -j$(nproc)
 
@@ -44,7 +47,11 @@ build-all: configure
 
 # ─── Run services ───────────────────────────────────────────────
 
-.PHONY: run-link run-redirect
+.PHONY: run-auth run-link run-redirect
+run-auth:
+	cd $(BUILD_DIR)/services/auth-service/configs && \
+		../auth-service -c config.yaml
+
 run-link:
 	cd $(BUILD_DIR)/services/link-service/configs && \
 		../link-service -c config.yaml
@@ -109,9 +116,11 @@ help:
 	@echo "  make deps          — установить системные зависимости (Ubuntu)"
 	@echo "  make conan         — создать venv, установить conan, скачать зависимости"
 	@echo "  make configure     — conan + cmake configure"
+	@echo "  make build-auth    — собрать auth-service"
 	@echo "  make build-link    — собрать link-service"
 	@echo "  make build-redirect — собрать redirect-service"
 	@echo "  make build-all     — собрать всё"
+	@echo "  make run-auth      — запустить auth-service"
 	@echo "  make run-link      — запустить link-service"
 	@echo "  make run-redirect  — запустить redirect-service"
 	@echo "  make test          — запустить unit + integration тесты"

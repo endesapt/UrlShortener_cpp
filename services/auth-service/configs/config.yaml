@@ -1,0 +1,49 @@
+components_manager:
+    task_processors:
+        main-task-processor:
+            worker_threads: 2
+        fs-task-processor:
+            worker_threads: 1
+
+    default_task_processor: main-task-processor
+
+    components:
+        server:
+            listener:
+                port: 8081
+                task_processor: main-task-processor
+
+        testsuite-support:
+            load-enabled: true
+
+        logging:
+            fs-task-processor: fs-task-processor
+            loggers:
+                default:
+                    file_path: '@stderr'
+                    level: info
+                    format: json
+
+        tracer:
+            load-enabled: true
+
+        handler-ping:
+            path: /ping
+            method: GET
+            task_processor: main-task-processor
+
+        login-handler:
+            path: /auth/login
+            method: POST
+            task_processor: main-task-processor
+            jwt-secret: $JWT_SECRET
+            users:
+                admin: secret
+                user1: password123
+
+        tests-control:
+            path: /tests/{action}
+            method: POST
+            task_processor: main-task-processor
+
+config_vars: config_vars.yaml

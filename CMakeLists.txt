@@ -15,6 +15,7 @@ enable_testing()
 find_package(GTest REQUIRED)
 find_package(Boost REQUIRED)
 find_package(zstd REQUIRED)
+find_package(OpenSSL REQUIRED)
 
 # Conan Boost components don't always propagate include dirs properly
 include_directories(${Boost_INCLUDE_DIRS})
@@ -33,5 +34,6 @@ add_subdirectory(libs/lru)
 add_subdirectory(libs/ratelimit)
 
 # Services with userver
+add_subdirectory(services/auth-service)
 add_subdirectory(services/link-service)
 add_subdirectory(services/redirect-service)

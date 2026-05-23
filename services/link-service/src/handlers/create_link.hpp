@@ -13,8 +13,6 @@ namespace cppshort {
  * Создаёт короткую ссылку.
  * Request:  {"long_url": "https://github.com"}
  * Response: {"slug": "aB3xZ9", "long_url": "https://github.com", "created_at": "..."}
- *
- * TODO(1): добавить JWT auth middleware (Stage 2)
  */
 class CreateLinkHandler final : public userver::server::handlers::HttpHandlerBase {
 public:

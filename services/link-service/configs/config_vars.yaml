@@ -1,1 +1,2 @@
 DB_CONNECTION: 'postgresql://cppshort:cppshort@localhost:5432/cppshort'
+JWT_SECRET: 'cppshort-dev-secret-key-change-in-production'
