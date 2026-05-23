@@ -28,6 +28,9 @@ components_manager:
         dns-client:
             fs-task-processor: fs-task-processor
 
+        http-client:
+            fs-task-processor: fs-task-processor
+
         logging:
             fs-task-processor: fs-task-processor
             loggers:
@@ -49,7 +52,20 @@ components_manager:
             method: GET
             task_processor: main-task-processor
 
+        bloom-filter:
+            capacity: 100000
+            error_rate: 0.01
+            update-interval: 30s
+            update-types: only-full
+            first-update-fail-ok: true
+            additional-cleanup-interval: 1h
+
         resolver-repo:
             load-enabled: true
+
+        tests-control:
+            path: /tests/{action}
+            method: POST
+            task_processor: main-task-processor
 
 config_vars: config_vars.yaml

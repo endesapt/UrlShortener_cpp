@@ -32,6 +32,7 @@ FetchContent_MakeAvailable(userver)
 
 add_executable(redirect-service
     src/main.cpp
+    src/components/bloom_filter_component.cpp
     src/handlers/redirect.cpp
     src/resolver/resolver.cpp
 )
@@ -43,6 +44,7 @@ target_include_directories(redirect-service PRIVATE
 target_link_libraries(redirect-service PRIVATE
     userver::core
     userver::postgresql
+    cppshort_bloom
     zstd::zstd
 )
 

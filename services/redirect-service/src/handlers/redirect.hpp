@@ -2,6 +2,7 @@
 
 #include <userver/server/handlers/http_handler_base.hpp>
 
+#include "components/bloom_filter_component.hpp"
 #include "resolver/resolver.hpp"
 
 namespace cppshort {
@@ -19,6 +20,7 @@ public:
 
 private:
     ResolverRepo& repo_;
+    BloomFilterComponent& bloom_filter_;
 };
 
 } // namespace cppshort

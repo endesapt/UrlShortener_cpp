@@ -46,12 +46,12 @@ build-all: configure
 
 .PHONY: run-link run-redirect
 run-link:
-	./$(BUILD_DIR)/services/link-service/link-service \
-		-c $(BUILD_DIR)/services/link-service/configs/config.yaml
+	cd $(BUILD_DIR)/services/link-service/configs && \
+		../link-service -c config.yaml
 
 run-redirect:
-	./$(BUILD_DIR)/services/redirect-service/redirect-service \
-		-c $(BUILD_DIR)/services/redirect-service/configs/config.yaml
+	cd $(BUILD_DIR)/services/redirect-service/configs && \
+		../redirect-service -c config.yaml
 
 # ─── Tests ──────────────────────────────────────────────────────
 
