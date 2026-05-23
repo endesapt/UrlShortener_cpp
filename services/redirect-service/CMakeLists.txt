@@ -34,6 +34,7 @@ add_executable(redirect-service
     src/main.cpp
     src/components/bloom_filter_component.cpp
     src/components/lru_cache_component.cpp
+    src/components/rate_limiter_component.cpp
     src/handlers/redirect.cpp
     src/resolver/resolver.cpp
 )
@@ -44,9 +45,10 @@ target_include_directories(redirect-service PRIVATE
 
 target_link_libraries(redirect-service PRIVATE
     userver::core
-    userver::postgresql
+    userver-postgresql
     userver-redis
     cppshort_bloom
+    cppshort_ratelimit
     zstd::zstd
 )
 

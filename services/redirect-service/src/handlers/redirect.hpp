@@ -4,6 +4,7 @@
 
 #include "components/bloom_filter_component.hpp"
 #include "components/lru_cache_component.hpp"
+#include "components/rate_limiter_component.hpp"
 
 namespace cppshort {
 
@@ -19,6 +20,7 @@ public:
         userver::server::request::RequestContext& context) const override;
 
 private:
+    IpRateLimiterComponent& rate_limiter_;
     BloomFilterComponent& bloom_filter_;
     LruCacheComponent& lru_cache_;
 };

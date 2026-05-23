@@ -64,6 +64,10 @@ components_manager:
             size: 100000
             ways: 16
 
+        ip-rate-limiter:
+            size: 100000
+            ways: 16
+
         resolver-repo:
             load-enabled: true
 
