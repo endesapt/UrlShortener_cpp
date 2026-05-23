@@ -12,7 +12,7 @@ FetchContent_Declare(
 set(USERVER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(USERVER_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
 set(USERVER_FEATURE_POSTGRESQL ON CACHE BOOL "" FORCE)
-set(USERVER_FEATURE_REDIS OFF CACHE BOOL "" FORCE)
+set(USERVER_FEATURE_REDIS ON CACHE BOOL "" FORCE)
 set(USERVER_FEATURE_GRPC OFF CACHE BOOL "" FORCE)
 set(USERVER_FEATURE_KAFKA OFF CACHE BOOL "" FORCE)
 set(USERVER_FEATURE_CLICKHOUSE OFF CACHE BOOL "" FORCE)
@@ -45,6 +45,7 @@ target_include_directories(redirect-service PRIVATE
 target_link_libraries(redirect-service PRIVATE
     userver::core
     userver::postgresql
+    userver-redis
     cppshort_bloom
     zstd::zstd
 )

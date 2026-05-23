@@ -4,6 +4,9 @@
 #include <userver/server/handlers/ping.hpp>
 #include <userver/server/handlers/tests_control.hpp>
 #include <userver/storages/postgres/component.hpp>
+#include <userver/storages/redis/component.hpp>
+#include <userver/storages/secdist/component.hpp>
+#include <userver/storages/secdist/provider_component.hpp>
 #include <userver/testsuite/testsuite_support.hpp>
 #include <userver/utils/daemon_run.hpp>
 
@@ -18,6 +21,9 @@ int main(int argc, char* argv[]) {
             .Append<userver::server::handlers::Ping>()
             .Append<userver::components::TestsuiteSupport>()
             .Append<userver::components::Postgres>("postgres-database")
+            .Append<userver::components::Redis>()
+            .Append<userver::components::Secdist>()
+            .Append<userver::components::DefaultSecdistProvider>()
             .Append<userver::clients::dns::Component>()
             .Append<userver::components::HttpClient>()
             .Append<userver::server::handlers::TestsControl>()

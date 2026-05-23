@@ -1,1 +1,2 @@
 DB_CONNECTION: 'postgresql://cppshort:cppshort@localhost:5432/cppshort'
+SECDIST_PATH: '@configs/secure_data.json'

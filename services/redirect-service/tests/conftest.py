@@ -1,3 +1,4 @@
+import json
 import pathlib
 import os
 
@@ -52,6 +53,25 @@ def pgsql_local(service_source_dir, pgsql_local_create):
         [service_source_dir.joinpath('migrations')],
     )
     return pgsql_local_create(list(schemas.values()))
+
+
+@pytest.fixture(scope='session')
+def service_env():
+    """Provide secdist config with Redis settings for testsuite."""
+    secdist_config = {
+        'redis_settings': {
+            'cppshort-redis': {
+                'password': '',
+                'sentinels': [
+                    {'host': 'localhost', 'port': 6379}
+                ],
+                'shards': [
+                    {'name': 'master0'}
+                ]
+            }
+        }
+    }
+    return {'SECDIST_CONFIG': json.dumps(secdist_config)}
 
 
 @pytest.fixture(scope='session')

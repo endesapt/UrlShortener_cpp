@@ -67,6 +67,25 @@ components_manager:
         resolver-repo:
             load-enabled: true
 
+        redis:
+            load-enabled: false
+            groups:
+              - config_name: cppshort-redis
+                db: cppshort_cache
+                sharding_strategy: KeyShardTaximeterCrc32
+            subscribe_groups: []
+            thread_pools:
+                redis_thread_pool_size: 2
+                sentinel_thread_pool_size: 1
+
+        secdist:
+            load-enabled: true
+
+        default-secdist-provider:
+            config: $SECDIST_PATH
+            missing-ok: true
+            environment-secrets-key: SECDIST_CONFIG
+
         tests-control:
             path: /tests/{action}
             method: POST

@@ -1,0 +1,13 @@
+{
+  "redis_settings": {
+    "cppshort-redis": {
+      "password": "",
+      "sentinels": [
+        {"host": "localhost", "port": 6379}
+      ],
+      "shards": [
+        {"name": "master0"}
+      ]
+    }
+  }
+}
