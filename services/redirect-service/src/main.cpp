@@ -8,6 +8,7 @@
 #include <userver/utils/daemon_run.hpp>
 
 #include "components/bloom_filter_component.hpp"
+#include "components/lru_cache_component.hpp"
 #include "handlers/redirect.hpp"
 #include "resolver/resolver.hpp"
 
@@ -21,6 +22,7 @@ int main(int argc, char* argv[]) {
             .Append<userver::components::HttpClient>()
             .Append<userver::server::handlers::TestsControl>()
             .Append<cppshort::BloomFilterComponent>()
+            .Append<cppshort::LruCacheComponent>()
             .Append<cppshort::ResolverRepo>()
             .Append<cppshort::RedirectHandler>();
 

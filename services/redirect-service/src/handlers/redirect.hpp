@@ -3,7 +3,7 @@
 #include <userver/server/handlers/http_handler_base.hpp>
 
 #include "components/bloom_filter_component.hpp"
-#include "resolver/resolver.hpp"
+#include "components/lru_cache_component.hpp"
 
 namespace cppshort {
 
@@ -19,8 +19,8 @@ public:
         userver::server::request::RequestContext& context) const override;
 
 private:
-    ResolverRepo& repo_;
     BloomFilterComponent& bloom_filter_;
+    LruCacheComponent& lru_cache_;
 };
 
 } // namespace cppshort

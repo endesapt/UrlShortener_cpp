@@ -33,6 +33,7 @@ FetchContent_MakeAvailable(userver)
 add_executable(redirect-service
     src/main.cpp
     src/components/bloom_filter_component.cpp
+    src/components/lru_cache_component.cpp
     src/handlers/redirect.cpp
     src/resolver/resolver.cpp
 )

@@ -60,6 +60,10 @@ components_manager:
             first-update-fail-ok: true
             additional-cleanup-interval: 1h
 
+        lru-cache:
+            size: 100000
+            ways: 16
+
         resolver-repo:
             load-enabled: true
 
