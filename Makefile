@@ -13,7 +13,7 @@ deps:
 		build-essential cmake git ccache \
 		libpq-dev postgresql-server-dev-16 \
 		libzstd-dev libssl-dev libnghttp2-dev \
-		libkrb5-dev libldap2-dev python3-venv
+		libkrb5-dev libldap2-dev python3-venv libhiredis-dev
 
 # ─── Conan ──────────────────────────────────────────────────────
 
@@ -68,6 +68,7 @@ test-unit: build-all
 	$(BUILD_DIR)/libs/bloom/bloom_test
 	$(BUILD_DIR)/libs/lru/lru_test
 	$(BUILD_DIR)/libs/ratelimit/ratelimit_test
+	$(BUILD_DIR)/libs/snowflake/snowflake_test
 
 test-integration-link: build-link
 	. .venv/bin/activate && \

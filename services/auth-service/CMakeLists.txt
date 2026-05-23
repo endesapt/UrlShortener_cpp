@@ -1,16 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
 
-include(FetchContent)
-FetchContent_Declare(
-    userver
-    GIT_REPOSITORY https://github.com/userver-framework/userver.git
-    GIT_TAG v2.7
-    GIT_SHALLOW TRUE
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-)
-
-FetchContent_MakeAvailable(userver)
-
 add_executable(auth-service
     src/main.cpp
     src/handlers/login.cpp

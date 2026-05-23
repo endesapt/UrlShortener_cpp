@@ -42,10 +42,15 @@ components_manager:
         tracer:
             load-enabled: true
 
-        # Middleware pipeline — добавляем JWT auth ко всем handler'ам
-        default-handler-middleware-pipeline-builder:
-            append:
-                - jwt-auth-middleware
+        # JWT компоненты
+        jwt-auth-middleware:
+            load-enabled: true
+
+        jwt-auth-pipeline-builder: {}
+
+        jwt-validator:
+            load-enabled: true
+            jwt-secret: $JWT_SECRET
 
         # Наши компоненты
         handler-ping:
@@ -57,22 +62,25 @@ components_manager:
             path: /api/links
             method: POST
             task_processor: main-task-processor
+            worker-id: $WORKER_ID
+            middlewares:
+                pipeline-builder: jwt-auth-pipeline-builder
 
         get-link-handler:
             path: /api/links/{slug}
             method: GET
             task_processor: main-task-processor
+            middlewares:
+                pipeline-builder: jwt-auth-pipeline-builder
 
         delete-link-handler:
             path: /api/links/{slug}
             method: DELETE
             task_processor: main-task-processor
+            middlewares:
+                pipeline-builder: jwt-auth-pipeline-builder
 
         link-repo:
             load-enabled: true
-
-        jwt-validator:
-            load-enabled: true
-            jwt-secret: $JWT_SECRET
 
 config_vars: config_vars.yaml

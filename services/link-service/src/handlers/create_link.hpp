@@ -4,6 +4,7 @@
 #include <userver/storages/postgres/cluster.hpp>
 
 #include "repo/link_repo.hpp"
+#include "snowflake.hpp"
 
 namespace cppshort {
 
@@ -21,12 +22,15 @@ public:
     CreateLinkHandler(const userver::components::ComponentConfig& config,
                       const userver::components::ComponentContext& context);
 
+    static userver::yaml_config::Schema GetStaticConfigSchema();
+
     std::string HandleRequestThrow(
         const userver::server::http::HttpRequest& request,
         userver::server::request::RequestContext& context) const override;
 
 private:
     LinkRepo& repo_;
+    mutable SnowflakeGenerator snowflake_;
 };
 
 } // namespace cppshort

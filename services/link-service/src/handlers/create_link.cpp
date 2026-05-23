@@ -1,14 +1,15 @@
 #include "create_link.hpp"
 
-#include <random>
 #include <string>
 #include <userver/components/component_config.hpp>
 #include <userver/components/component_context.hpp>
 #include <userver/formats/json.hpp>
 #include <userver/http/status_code.hpp>
 #include <userver/server/handlers/exceptions.hpp>
+#include <userver/yaml_config/merge_schemas.hpp>
 
 #include "slug.hpp"
+#include "snowflake.hpp"
 #include "userver/formats/json/inline.hpp"
 #include "userver/formats/json/value.hpp"
 #include "userver/server/http/http_method.hpp"
@@ -16,24 +17,12 @@
 
 namespace cppshort {
 
-namespace {
-
-std::string GenerateRandomSlug() {
-  static thread_local std::mt19937_64 rng{std::random_device{}()};
-  // Диапазон для 5-6 символов base62:
-  // 62^4 = 14 776 336, 62^5 = 916 132 832, 62^6 = 56 800 235 584
-  std::uniform_int_distribution<int64_t> dist(62LL * 62 * 62 * 62,
-                                              62LL * 62 * 62 * 62 * 62 * 62);
-  return cppshort::SlugCodec::Encode(dist(rng));
-}
-
-} // namespace
-
 CreateLinkHandler::CreateLinkHandler(
     const userver::components::ComponentConfig &config,
     const userver::components::ComponentContext &context)
     : HttpHandlerBase(config, context),
-      repo_(context.FindComponent<LinkRepo>(LinkRepo::kName)) {}
+      repo_(context.FindComponent<LinkRepo>(LinkRepo::kName)),
+      snowflake_(config["worker-id"].As<std::uint16_t>(1)) {}
 
 std::string CreateLinkHandler::HandleRequestThrow(
     const userver::server::http::HttpRequest &request,
@@ -68,16 +57,10 @@ std::string CreateLinkHandler::HandleRequestThrow(
     return {};
   }
 
-  std::string slug;
-  bool created = false;
-  for (int attempt = 0; attempt < 5; ++attempt) {
-    slug = GenerateRandomSlug();
-    if (repo_.Create(slug, long_url)) {
-      created = true;
-      break;
-    }
-  }
-  if (!created) {
+  auto id = static_cast<std::int64_t>(snowflake_.NextId());
+  auto slug = SlugCodec::Encode(static_cast<std::uint64_t>(id));
+  
+  if (!repo_.Create(id, slug, long_url)) {
     throw userver::server::handlers::InternalServerError();
   }
 
@@ -88,6 +71,18 @@ std::string CreateLinkHandler::HandleRequestThrow(
       "slug", slug, "long_url", long_url, "created_at", time_string);
   request.SetResponseStatus(userver::server::http::HttpStatus::kCreated);
   return userver::formats::json::ToString(json);
+}
+
+userver::yaml_config::Schema CreateLinkHandler::GetStaticConfigSchema() {
+    return userver::yaml_config::MergeSchemas<userver::server::handlers::HttpHandlerBase>(R"(
+        type: object
+        description: Create link handler config
+        additionalProperties: false
+        properties:
+            worker-id:
+                type: integer
+                description: Snowflake worker ID (0..1023)
+    )");
 }
 
 } // namespace cppshort

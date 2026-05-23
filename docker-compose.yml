@@ -20,11 +20,21 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./services/link-service/migrations/001_create_links.sql:/docker-entrypoint-initdb.d/001_create_links.sql
+      - ./services/link-service/migrations/002_partition_links.sql:/docker-entrypoint-initdb.d/002_partition_links.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cppshort"]
       interval: 5s
       timeout: 3s
       retries: 5
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      JWT_SECRET: "cppshort-dev-secret-key-change-in-production"
 
   link-service:
     build:
@@ -37,6 +47,8 @@ services:
         condition: service_healthy
     environment:
       DB_CONNECTION: "postgresql://cppshort:cppshort@postgres:5432/cppshort"
+      JWT_SECRET: "cppshort-dev-secret-key-change-in-production"
+      WORKER_ID: "1"
 
   redirect-service:
     build:

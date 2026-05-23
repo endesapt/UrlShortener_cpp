@@ -8,14 +8,13 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY . .
-
+COPY conanfile.txt conanfile.txt
 RUN python3 -m venv .venv && \
     . .venv/bin/activate && \
     pip install conan && \
     . .venv/bin/activate && conan profile detect && \
     . .venv/bin/activate && conan install . --output-folder=build --build=missing -s build_type=Release
-
+COPY . .
 RUN cmake -DCMAKE_TOOLCHAIN_FILE=build/build/Release/generators/conan_toolchain.cmake \
     -DCMAKE_BUILD_TYPE=Release -B build && \
     cmake --build build --target redirect-service -j$(nproc)

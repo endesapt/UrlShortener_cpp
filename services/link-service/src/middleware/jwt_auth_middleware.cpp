@@ -7,10 +7,9 @@
 namespace cppshort {
 
 JwtAuthMiddleware::JwtAuthMiddleware(
-    const userver::server::handlers::HttpHandlerBase& handler,
+    const userver::server::handlers::HttpHandlerBase& /*handler*/,
     const userver::components::ComponentContext& context)
-    : handler_(handler)
-    , jwt_validator_(context.FindComponent<JwtValidator>(JwtValidator::kName)) {}
+    : jwt_validator_(context.FindComponent<JwtValidator>(JwtValidator::kName)) {}
 
 void JwtAuthMiddleware::HandleRequest(
     userver::server::http::HttpRequest& request,

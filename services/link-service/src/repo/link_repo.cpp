@@ -17,13 +17,12 @@ LinkRepo::LinkRepo(const userver::components::ComponentConfig& config,
 {
 }
 
-bool LinkRepo::Create(std::string_view slug, std::string_view long_url) {
+bool LinkRepo::Create(std::int64_t id, std::string_view slug, std::string_view long_url) {
 
     auto result = pg_cluster_->Execute(
         userver::storages::postgres::ClusterHostType::kMaster,
-        "INSERT INTO links (slug, long_url) VALUES ($1, $2) "
-        "ON CONFLICT (slug) DO NOTHING RETURNING true",
-        slug, long_url);
+        "INSERT INTO links (id, slug, long_url) VALUES ($1, $2, $3) RETURNING true",
+        id, slug, long_url);
     return !result.IsEmpty();
 }
 

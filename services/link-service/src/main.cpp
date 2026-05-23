@@ -10,6 +10,7 @@
 #include "handlers/get_link.hpp"
 #include "middleware/jwt_auth.hpp"
 #include "middleware/jwt_auth_middleware.hpp"
+#include "middleware/jwt_auth_pipeline_builder.hpp"
 #include "repo/link_repo.hpp"
 
 int main(int argc, char* argv[]) {
@@ -22,6 +23,7 @@ int main(int argc, char* argv[]) {
             .Append<cppshort::LinkRepo>()
             .Append<cppshort::JwtValidator>()
             .Append<cppshort::JwtAuthMiddlewareFactory>()
+            .Append<cppshort::JwtAuthPipelineBuilder>("jwt-auth-pipeline-builder")
             .Append<cppshort::CreateLinkHandler>()
             .Append<cppshort::GetLinkHandler>()
             .Append<cppshort::DeleteLinkHandler>();

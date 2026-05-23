@@ -20,11 +20,12 @@ public:
 
     /**
      * @brief Создать запись в БД.
-     * @param slug короткий идентификатор
+     * @param id Snowflake ID (BIGINT)
+     * @param slug короткий идентификатор (base62 от id)
      * @param long_url оригинальный URL
-     * @return true если создано, false если slug уже существует
+     * @return true если создано
      */
-    bool Create(std::string_view slug, std::string_view long_url);
+    bool Create(std::int64_t id, std::string_view slug, std::string_view long_url);
 
     /**
      * @brief Найти URL по slug.

@@ -13,7 +13,7 @@ class JwtValidator;
 /**
  * @brief JWT auth middleware для link-service.
  *
- * Проверяет Authorization: Bearer <token> для всех запросов к /api/*.
+ * Проверяет Authorization: Bearer <token> для всех запросов к /api/.
  * Для остальных путей (например, /ping) — пропускает без проверки.
  */
 class JwtAuthMiddleware final : public userver::server::middlewares::HttpMiddlewareBase {
@@ -21,13 +21,12 @@ public:
     static constexpr std::string_view kName = "jwt-auth-middleware";
 
     JwtAuthMiddleware(const userver::server::handlers::HttpHandlerBase& handler,
-                      const userver::components::ComponentContext& context);
+                       const userver::components::ComponentContext& context);
 
 private:
     void HandleRequest(userver::server::http::HttpRequest& request,
-                       userver::server::request::RequestContext& context) const override;
+                        userver::server::request::RequestContext& context) const override;
 
-    const userver::server::handlers::HttpHandlerBase& handler_;
     const JwtValidator& jwt_validator_;
 };
 
