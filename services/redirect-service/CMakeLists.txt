@@ -5,6 +5,7 @@ add_executable(redirect-service
     src/components/bloom_filter_component.cpp
     src/components/lru_cache_component.cpp
     src/components/rate_limiter_component.cpp
+    src/components/slug_events_subscriber.cpp
     src/handlers/redirect.cpp
     src/resolver/resolver.cpp
 )

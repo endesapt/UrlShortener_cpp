@@ -1,5 +1,7 @@
 #include "bloom_filter_component.hpp"
 
+#include <mutex>
+
 #include <userver/components/component_config.hpp>
 #include <userver/components/component_context.hpp>
 #include <userver/storages/postgres/component.hpp>
@@ -51,6 +53,15 @@ bool BloomFilterComponent::MightExist(std::string_view slug) const {
     return snapshot->MightExist(slug);
 }
 
+void BloomFilterComponent::AddSlug(std::string_view slug) {
+    std::lock_guard<userver::engine::Mutex> lock(update_mutex_);
+
+    auto snapshot = GetUnsafe();
+    BloomFilter filter = snapshot ? *snapshot : BloomFilter(capacity_, error_rate_);
+    filter.Add(slug);
+    Set(std::move(filter));
+}
+
 void BloomFilterComponent::Update(
     [[maybe_unused]] userver::cache::UpdateType type,
     [[maybe_unused]] const std::chrono::system_clock::time_point& last_update,
@@ -65,7 +76,10 @@ void BloomFilterComponent::Update(
         filter.Add(slug);
     }
     stats_scope.Finish(filter.BitCount());
-    Set(std::move(filter));
+    {
+        std::lock_guard<userver::engine::Mutex> lock(update_mutex_);
+        Set(std::move(filter));
+    }
 }
 
 } // namespace cppshort

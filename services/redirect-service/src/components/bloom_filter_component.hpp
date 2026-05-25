@@ -3,6 +3,7 @@
 #include <userver/cache/caching_component_base.hpp>
 #include <userver/components/component_config.hpp>
 #include <userver/components/component_context.hpp>
+#include <userver/engine/mutex.hpp>
 #include <userver/storages/postgres/cluster.hpp>
 #include <userver/yaml_config/schema.hpp>
 
@@ -40,6 +41,8 @@ public:
      */
     [[nodiscard]] bool MightExist(std::string_view slug) const;
 
+    void AddSlug(std::string_view slug);
+
     bool MayReturnNull() const override;
 
     static userver::yaml_config::Schema GetStaticConfigSchema();
@@ -59,6 +62,7 @@ private:
     userver::storages::postgres::ClusterPtr pg_cluster_;
     std::size_t capacity_;
     double error_rate_;
+    mutable userver::engine::Mutex update_mutex_;
 };
 
 } // namespace cppshort

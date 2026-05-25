@@ -22,6 +22,8 @@ CreateLinkHandler::CreateLinkHandler(
     const userver::components::ComponentContext &context)
     : HttpHandlerBase(config, context),
       repo_(context.FindComponent<LinkRepo>(LinkRepo::kName)),
+      slug_event_publisher_(context.FindComponent<SlugEventPublisher>(
+          SlugEventPublisher::kName)),
       snowflake_(config["worker-id"].As<std::uint16_t>(1)) {}
 
 std::string CreateLinkHandler::HandleRequestThrow(
@@ -63,6 +65,8 @@ std::string CreateLinkHandler::HandleRequestThrow(
   if (!repo_.Create(id, slug, long_url)) {
     throw userver::server::handlers::InternalServerError();
   }
+
+  slug_event_publisher_.PublishSlugCreated(slug);
 
   auto time = userver::utils::datetime::Now();
   auto time_string = userver::utils::datetime::Timestring(

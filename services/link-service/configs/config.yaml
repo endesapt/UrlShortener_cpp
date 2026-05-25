@@ -29,6 +29,24 @@ components_manager:
         dns-client:
             fs-task-processor: fs-task-processor
 
+        redis:
+            load-enabled: false
+            groups:
+              - config_name: cppshort-redis
+                db: cppshort_pubsub
+                sharding_strategy: KeyShardTaximeterCrc32
+            subscribe_groups: []
+            thread_pools:
+                redis_thread_pool_size: 2
+                sentinel_thread_pool_size: 1
+
+        secdist:
+            load-enabled: true
+
+        default-secdist-provider:
+            config: $SECDIST_PATH
+            missing-ok: true
+
         # Logging
         logging:
             fs-task-processor: fs-task-processor
@@ -82,5 +100,9 @@ components_manager:
 
         link-repo:
             load-enabled: true
+
+        slug-event-publisher:
+            redis-db: cppshort_pubsub
+            channel: slug-created
 
 config_vars: config_vars.yaml

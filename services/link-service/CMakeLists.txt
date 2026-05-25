@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 add_executable(link-service
     src/main.cpp
+    src/components/slug_event_publisher.cpp
     src/handlers/create_link.cpp
     src/handlers/get_link.cpp
     src/handlers/delete_link.cpp
@@ -20,6 +21,7 @@ target_include_directories(link-service PRIVATE
 target_link_libraries(link-service PRIVATE
     userver::core
     userver::postgresql
+    userver-redis
     cppshort_slug
     cppshort_snowflake
     zstd::zstd

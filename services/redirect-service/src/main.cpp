@@ -13,6 +13,7 @@
 #include "components/bloom_filter_component.hpp"
 #include "components/lru_cache_component.hpp"
 #include "components/rate_limiter_component.hpp"
+#include "components/slug_events_subscriber.hpp"
 #include "handlers/redirect.hpp"
 #include "resolver/resolver.hpp"
 
@@ -29,6 +30,7 @@ int main(int argc, char* argv[]) {
             .Append<userver::components::HttpClient>()
             .Append<userver::server::handlers::TestsControl>()
             .Append<cppshort::BloomFilterComponent>()
+            .Append<cppshort::SlugEventsSubscriber>()
             .Append<cppshort::LruCacheComponent>()
             .Append<cppshort::IpRateLimiterComponent>()
             .Append<cppshort::ResolverRepo>()

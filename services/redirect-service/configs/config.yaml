@@ -77,10 +77,17 @@ components_manager:
               - config_name: cppshort-redis
                 db: cppshort_cache
                 sharding_strategy: KeyShardTaximeterCrc32
-            subscribe_groups: []
+            subscribe_groups:
+              - config_name: cppshort-redis
+                db: cppshort_pubsub
+                sharding_strategy: KeyShardTaximeterCrc32
             thread_pools:
                 redis_thread_pool_size: 2
                 sentinel_thread_pool_size: 1
+
+        slug-events-subscriber:
+            redis-db: cppshort_pubsub
+            channel: slug-created
 
         secdist:
             load-enabled: true

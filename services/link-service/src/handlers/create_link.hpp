@@ -3,6 +3,7 @@
 #include <userver/server/handlers/http_handler_base.hpp>
 #include <userver/storages/postgres/cluster.hpp>
 
+#include "components/slug_event_publisher.hpp"
 #include "repo/link_repo.hpp"
 #include "snowflake.hpp"
 
@@ -30,6 +31,7 @@ public:
 
 private:
     LinkRepo& repo_;
+    SlugEventPublisher& slug_event_publisher_;
     mutable SnowflakeGenerator snowflake_;
 };
 
